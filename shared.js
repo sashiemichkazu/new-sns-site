@@ -7,20 +7,20 @@
 
     var navHTML =
       '<nav>' +
-      '<a href="' + (isIndex ? '#' : 'index.html') + '" class="logo">GENS<span class="logo-n">O</span></a>' +
+      '<a href="' + (isIndex ? '#' : 'index.html') + '" class="logo">OUL<span class="logo-n">A</span></a>' +
       '<ul class="nav-links">' +
       '<li><a href="' + href('#services') + '">サービス</a></li>' +
       '<li><a href="' + href('#brands') + '">ブランド</a></li>' +
       '<li><a href="shiryou.html">金額はこちら</a></li>' +
-      '<li><a href="about.html">GENSOについて</a></li>' +
+      '<li><a href="about.html">OULAについて</a></li>' +
       '<li><a href="contact.html" class="nav-cta nav-cta-outline">お問い合わせ</a></li>' +
       '<li><a href="shiryou.html" class="nav-cta">資料請求</a></li>' +
       '</ul></nav>';
 
     var footerHTML =
       '<footer>' +
-      '<a href="' + (isIndex ? '#' : 'index.html') + '" class="back-link">← GENSOトップへ</a>' +
-      '<p>© 2026 GENSO</p>' +
+      '<a href="' + (isIndex ? '#' : 'index.html') + '" class="back-link">← OULAトップへ</a>' +
+      '<p>© 2026 OULA</p>' +
       '</footer>';
 
     document.body.insertAdjacentHTML('afterbegin', navHTML);
@@ -72,7 +72,7 @@
 
       Array.from(document.body.children).forEach(function (section) {
         var tag = section.tagName;
-        if (tag === 'NAV' || tag === 'FOOTER' || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK') return;
+        if (tag === 'NAV' || tag === 'FOOTER') return;
         if (section.id === 'site-footer') return;
         if (section.classList.contains('ticker-strip')) return;
 
