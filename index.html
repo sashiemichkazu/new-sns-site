@@ -158,30 +158,6 @@
     padding: 0.9em 2.2em;
   }
 
-  /* ── TICKER ── */
-  .ticker-strip {
-    background: var(--bg-accent);
-    overflow: hidden;
-    padding: 0.8rem 0;
-  }
-  .ticker-inner {
-    display: flex;
-    width: max-content;
-    white-space: nowrap;
-    will-change: transform;
-    animation: ticker 32s linear infinite;
-  }
-  @keyframes ticker {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-  .ticker-item {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--lime);
-    white-space: nowrap;
     padding-right: 5rem;
   }
 
@@ -522,22 +498,6 @@
   </div>
 </div>
 
-<div class="ticker-strip">
-  <div class="ticker-inner">
-    <span class="ticker-item">SNS運用</span>
-    <span class="ticker-item">縦型ショート動画</span>
-    <span class="ticker-item">本格的な横型映像</span>
-    <span class="ticker-item">コンテンツ企画</span>
-    <span class="ticker-item">アカウント運用</span>
-    <span class="ticker-item">ブランド動画</span>
-    <span class="ticker-item">SNS運用</span>
-    <span class="ticker-item">縦型ショート動画</span>
-    <span class="ticker-item">本格的な横型映像</span>
-    <span class="ticker-item">コンテンツ企画</span>
-    <span class="ticker-item">アカウント運用</span>
-    <span class="ticker-item">ブランド動画</span>
-  </div>
-</div>
 
 <div id="services">
   <a href="service-sns.html" class="svc-panel">
@@ -560,7 +520,6 @@
     <div class="svc-panel-bar"></div>
     <img src="studio.jpg" alt="本格的な横型映像">
     <div class="svc-panel-overlay">
-      <p class="svc-panel-num">03</p>
       <p class="svc-panel-title">本格的な<br>横型映像</p>
     </div>
   </a>
