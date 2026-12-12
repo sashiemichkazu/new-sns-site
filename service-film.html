@@ -5,7 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>本格的な横型映像 — OULA</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
   :root {
     --bg: #FFFFFF; --bg-accent: #071828; --text: #071828;
@@ -13,7 +14,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: 'Archivo', sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--text); font-family: 'Poppins', 'Noto Sans JP', sans-serif; -webkit-font-smoothing: antialiased; }
 
   nav {
     position: fixed; top: env(safe-area-inset-top, 0px);
@@ -22,7 +23,7 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 68px; background: var(--bg-accent);
   }
-  .logo { font-family: 'Archivo Black', sans-serif; font-size: 1.4rem; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
+  .logo { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
   .logo-n { color: var(--lime); }
   .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
   .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; }
@@ -40,22 +41,22 @@
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,24,40,0.95) 0%, rgba(7,24,40,0.6) 50%, rgba(7,24,40,0.3) 100%); }
   .hero-content { position: relative; z-index: 2; }
   .hero-num { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--lime); margin-bottom: 1rem; }
-  .hero h1 { font-family: 'Archivo Black', sans-serif; font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 0.95; letter-spacing: -0.03em; color: #fff; }
+  .hero h1 { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 0.95; letter-spacing: -0.03em; color: #fff; }
 
   .content { padding: clamp(60px, 9vw, 110px) clamp(16px, 5vw, 60px); border-bottom: 1px solid var(--rule); }
   .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-  .big-label { font-family: 'Archivo Black', sans-serif; font-size: clamp(1.8rem, 4vw, 3.5rem); letter-spacing: -0.03em; line-height: 1; color: var(--text); margin-bottom: 2rem; }
+  .big-label { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 3.5rem); letter-spacing: -0.03em; line-height: 1; color: var(--text); margin-bottom: 2rem; }
   .big-label .lime { color: #006EA0; }
   .feature-list { list-style: none; display: flex; flex-direction: column; }
-  .feature-list li { display: flex; align-items: flex-start; gap: 1rem; padding: 1.2rem 0; border-top: 1px solid var(--rule); font-size: 1rem; font-family: 'Archivo Black', sans-serif; color: var(--text); }
+  .feature-list li { display: flex; align-items: flex-start; gap: 1rem; padding: 1.2rem 0; border-top: 1px solid var(--rule); font-size: 1rem; font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; color: var(--text); }
   .feature-list li::before { content: ''; width: 8px; height: 8px; background: var(--lime); border-radius: 50%; flex-shrink: 0; margin-top: 0.35em; }
 
   .photo-full { overflow: hidden; aspect-ratio: 16/7; border-bottom: 1px solid var(--rule); }
   .photo-full img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.85); }
 
   .cta-band { background: var(--lime); padding: clamp(60px, 9vw, 100px) clamp(16px, 5vw, 60px); display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-  .cta-band h2 { font-family: 'Archivo Black', sans-serif; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.03em; line-height: 0.95; color: var(--bg-accent); }
-  .btn-dark { display: inline-block; background: var(--bg-accent); color: var(--lime); font-family: 'Archivo Black', sans-serif; font-size: 0.88rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; padding: 0.9em 2.5em; white-space: nowrap; }
+  .cta-band h2 { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.03em; line-height: 0.95; color: var(--bg-accent); }
+  .btn-dark { display: inline-block; background: var(--bg-accent); color: var(--lime); font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 0.88rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; padding: 0.9em 2.5em; white-space: nowrap; }
 
   footer { background: var(--bg-accent); padding: 1.5rem clamp(16px, 5vw, 60px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
   footer p { font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; }
@@ -67,6 +68,12 @@
     .nav-links li:not(:last-child) { display: none; }
     .cta-band { flex-direction: column; align-items: flex-start; }
     .photo-full { aspect-ratio: 4/3; }
+  }
+
+  /* ── 見出し: 日本語が潰れないよう字間・行間を調整 ── */
+  h1, h2, .hero h1, .brands-heading, .big-label, .info-heading, .about-heading, .cta-band h2 {
+    letter-spacing: 0.01em;
+    line-height: 1.25;
   }
 </style>
 <script src="shared.js"></script>

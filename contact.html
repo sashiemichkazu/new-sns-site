@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>お問い合わせ — OULA</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
   :root {
     --bg: #FFFFFF; --bg-accent: #071828; --text: #071828;
@@ -12,7 +13,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: 'Archivo', sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--text); font-family: 'Poppins', 'Noto Sans JP', sans-serif; -webkit-font-smoothing: antialiased; }
 
   nav {
     position: fixed; top: env(safe-area-inset-top, 0px);
@@ -21,7 +22,7 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 60px; background: var(--bg-accent);
   }
-  .logo { font-family: 'Archivo Black', sans-serif; font-size: 1.3rem; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
+  .logo { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
   .logo-n { color: var(--lime); }
   .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
   .nav-links a { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; }
@@ -34,7 +35,7 @@
     padding: clamp(100px, 14vw, 160px) clamp(16px, 5vw, 60px) clamp(50px, 7vw, 80px);
   }
   .hero-num { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--lime); margin-bottom: 1.2rem; }
-  .hero h1 { font-family: 'Archivo Black', sans-serif; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.03em; color: #fff; margin-bottom: 1rem; }
+  .hero h1 { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.03em; color: #fff; margin-bottom: 1rem; }
   .hero-sub { font-size: clamp(0.9rem, 1.5vw, 1.05rem); color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 480px; }
 
   .form-section {
@@ -55,7 +56,7 @@
     border-radius: 0;
     background: #F4F9FC;
     color: var(--text);
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif;
     font-size: 0.95rem;
     outline: none;
     transition: border-color 0.15s;
@@ -77,7 +78,7 @@
   .btn-submit {
     display: inline-flex; align-items: center; gap: 0.7em;
     background: var(--bg-accent); color: var(--lime);
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase;
     border: none; cursor: pointer;
     padding: 1em 2.5em; margin-top: 1rem;
@@ -94,7 +95,7 @@
   /* Thanks state */
   .thanks { display: none; padding: 3rem 0; }
   .thanks-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-  .thanks h2 { font-family: 'Archivo Black', sans-serif; font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+  .thanks h2 { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
   .thanks p { font-size: 0.95rem; color: #3A5070; line-height: 1.8; }
 
   footer {
@@ -109,6 +110,12 @@
   @media (max-width: 700px) {
     .nav-links li:not(:last-child) { display: none; }
     .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ── 見出し: 日本語が潰れないよう字間・行間を調整 ── */
+  h1, h2, .hero h1, .brands-heading, .big-label, .info-heading, .about-heading, .cta-band h2 {
+    letter-spacing: 0.01em;
+    line-height: 1.25;
   }
 </style>
 <script src="shared.js"></script>

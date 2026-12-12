@@ -5,7 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OULAについて — OULA</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
   :root {
     --bg: #FFFFFF; --bg-accent: #071828; --text: #071828;
@@ -13,7 +14,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: 'Archivo', sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--text); font-family: 'Poppins', 'Noto Sans JP', sans-serif; -webkit-font-smoothing: antialiased; }
 
   nav {
     position: fixed; top: env(safe-area-inset-top, 0px);
@@ -22,7 +23,7 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 60px; background: var(--bg-accent);
   }
-  .logo { font-family: 'Archivo Black', sans-serif; font-size: 1.3rem; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
+  .logo { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
   .logo-n { color: var(--lime); }
   .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
   .nav-links a { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; }
@@ -41,7 +42,7 @@
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,24,40,0.95) 0%, rgba(7,24,40,0.6) 50%, rgba(7,24,40,0.3) 100%); }
   .hero-content { position: relative; z-index: 2; }
   .hero-num { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--lime); margin-bottom: 1.2rem; }
-  .hero h1 { font-family: 'Archivo Black', sans-serif; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.03em; color: #fff; margin-bottom: 1rem; }
+  .hero h1 { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.03em; color: #fff; margin-bottom: 1rem; }
   .hero-sub { font-size: clamp(0.9rem, 1.5vw, 1.1rem); color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 480px; }
 
   /* MESSAGE */
@@ -52,7 +53,7 @@
   }
   .message-section .section-label { margin-bottom: 2.5rem; }
   .message-lead {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(1.4rem, 2.8vw, 2.2rem);
     letter-spacing: -0.02em; line-height: 1.3;
     color: var(--text); margin-bottom: 2rem;
@@ -80,7 +81,7 @@
     display: flex; align-items: center; justify-content: center;
   }
   .ceo-photo-placeholder span {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
     color: rgba(7,24,40,0.2);
   }
@@ -96,7 +97,7 @@
   }
   .ceo-label::before { content: ''; width: 24px; height: 1px; background: #1A6090; }
   .ceo-catch {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(1.4rem, 2.5vw, 2.2rem);
     letter-spacing: -0.02em; line-height: 1.2;
     color: var(--text); margin-bottom: 1.5rem;
@@ -108,7 +109,7 @@
     max-width: 520px; margin-bottom: 2rem;
   }
   .ceo-name-block { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
-  .ceo-name { font-family: 'Archivo Black', sans-serif; font-size: 1.3rem; letter-spacing: -0.01em; color: var(--text); }
+  .ceo-name { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.01em; color: var(--text); }
   .ceo-title { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #1A6090; margin-top: 0.3rem; }
 
   /* INFO */
@@ -124,7 +125,7 @@
   .section-label::before { content: ''; width: 24px; height: 1px; background: #1A6090; }
   .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
   .info-heading {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(2.5rem, 4vw, 4rem);
     letter-spacing: -0.03em; line-height: 1; color: var(--text);
   }
@@ -143,13 +144,13 @@
     gap: 2rem; flex-wrap: wrap;
   }
   .cta-band h2 {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(2rem, 5vw, 4rem);
     letter-spacing: -0.03em; line-height: 0.95; color: var(--bg-accent);
   }
   .btn-dark {
     display: inline-block; background: var(--bg-accent); color: var(--lime);
-    font-family: 'Archivo Black', sans-serif; font-size: 0.88rem;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800; font-size: 0.88rem;
     letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none;
     padding: 0.9em 2.2em; white-space: nowrap;
   }
@@ -182,6 +183,12 @@
     .rep-photo { aspect-ratio: 4/3; max-width: 100%; }
     .info-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .cta-band { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── 見出し: 日本語が潰れないよう字間・行間を調整 ── */
+  h1, h2, .hero h1, .brands-heading, .big-label, .info-heading, .about-heading, .cta-band h2 {
+    letter-spacing: 0.01em;
+    line-height: 1.25;
   }
 </style>
 <script src="shared.js"></script>
@@ -220,7 +227,7 @@
       <p>OULAは、自社でアパレル・家具・飲食など複数のブランドを運営してきた経験をそのままクライアントの制作に活かします。ブランドの世界観を理解した上で映像をつくる——それが私たちの一番の強みです。</p>
       <p>私自身、美大卒業後にインテリアや教育の現場を経験し、SNS動画制作の現場でプロデューサー・ディレクター・マーケターとして企業案件に携わってきました。その後はAI企業のマーケティング、アパレル・家具・飲食ブランドの運営と、常に「つくること」と「売ること」の両方に向き合ってきました。</p>
       <p>OULAが提供するのは、単なる制作物ではなく、ブランドが成長するための映像と運用です。まずは気軽にご相談ください。</p>
-      <p style="margin-top:2rem; font-family:'Archivo Black',sans-serif; font-size:1rem; color:var(--text);">吉田 拓哉 <span style="font-family:'Archivo',sans-serif; font-size:0.75rem; font-weight:400; color:#1A6090; letter-spacing:0.08em; margin-left:0.8rem;">Representative / OULA</span></p>
+      <p style="margin-top:2rem; font-family:'Poppins','Noto Sans JP',sans-serif; font-weight:800; font-size:1rem; color:var(--text);">吉田 拓哉 <span style="font-family:'Poppins','Noto Sans JP',sans-serif; font-size:0.75rem; font-weight:400; color:#1A6090; letter-spacing:0.08em; margin-left:0.8rem;">Representative / OULA</span></p>
     </div>
   </div>
 </div>
@@ -231,7 +238,7 @@
   <p class="section-label">Info</p>
   <div class="info-grid">
     <div>
-      <h2 class="info-heading">GENS<span class="lime">O</span></h2>
+      <h2 class="info-heading">OUL<span class="lime">A</span></h2>
     </div>
     <table class="info-table">
       <tr><td>代表者</td><td>吉田 拓哉</td></tr>

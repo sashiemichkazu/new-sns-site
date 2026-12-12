@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OULA</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
   :root {
     --bg: #FFFFFF;
@@ -20,7 +21,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -40,7 +41,7 @@
   nav.scrolled { background: var(--bg-accent); }
 
   .logo {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: 1.3rem;
     letter-spacing: -0.02em;
     color: #fff;
@@ -113,7 +114,7 @@
     margin-bottom: 1.4rem;
   }
   .hero h1 {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(2.6rem, 7vw, 7rem);
     line-height: 0.95;
     letter-spacing: -0.03em;
@@ -129,7 +130,7 @@
     margin-bottom: 2.5rem;
   }
   .hero-svc {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: 0.9rem;
     color: #fff;
     border: 1.5px solid rgba(255,255,255,0.35);
@@ -150,7 +151,7 @@
     display: inline-block;
     background: var(--lime);
     color: var(--bg-accent);
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: 0.88rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -208,7 +209,7 @@
     margin-bottom: 0.4rem;
   }
   .svc-panel-title {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(1.2rem, 2.5vw, 2.2rem);
     letter-spacing: -0.02em;
     color: #fff;
@@ -243,7 +244,7 @@
     padding: 2rem;
   }
   .ceo-photo-placeholder span {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -280,7 +281,7 @@
     flex-shrink: 0;
   }
   .ceo-catch {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(1.6rem, 3.2vw, 3rem);
     letter-spacing: -0.03em;
     line-height: 1.05;
@@ -308,7 +309,7 @@
     padding: clamp(50px, 9vw, 110px) clamp(16px, 5vw, 60px);
   }
   .brands-heading {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(1.8rem, 5vw, 4.5rem);
     letter-spacing: -0.03em;
     color: #fff;
@@ -354,8 +355,7 @@
   }
   .brand-name-lc { text-transform: none !important; }
   .brand-name {
-    font-family: 'Zen Kaku Gothic New', 'Archivo Black', sans-serif;
-    font-weight: 900;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(1.3rem, 2.5vw, 2rem);
     text-transform: uppercase;
     letter-spacing: 0.01em;
@@ -375,7 +375,7 @@
     align-items: start;
   }
   .about-heading {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(2.5rem, 4vw, 4rem);
     letter-spacing: -0.03em;
     line-height: 1;
@@ -410,7 +410,7 @@
     gap: 2rem;
   }
   .contact-h {
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: clamp(2.8rem, 9vw, 8rem);
     letter-spacing: -0.03em;
     color: var(--bg-accent);
@@ -420,7 +420,7 @@
     display: inline-block;
     background: var(--bg-accent);
     color: var(--lime);
-    font-family: 'Archivo Black', sans-serif;
+    font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-weight: 800;
     font-size: 0.88rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -470,6 +470,12 @@
     .about-heading { font-size: 2.5rem; }
 
     .contact-h { font-size: 3rem; }
+  }
+
+  /* ── 見出し: 日本語が潰れないよう字間・行間を調整 ── */
+  h1, h2, .hero h1, .brands-heading, .big-label, .info-heading, .about-heading, .cta-band h2 {
+    letter-spacing: 0.01em;
+    line-height: 1.25;
   }
 </style>
 
