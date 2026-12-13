@@ -11,7 +11,7 @@
       '<ul class="nav-links">' +
       '<li><a href="' + href('#services') + '">サービス</a></li>' +
       '<li><a href="' + href('#brands') + '">ブランド</a></li>' +
-      '<li><a href="shiryou.html">金額はこちら</a></li>' +
+      '<li><a href="shiryou.html">料金はこちら</a></li>' +
       '<li><a href="about.html">OULAについて</a></li>' +
       '<li><a href="contact.html" class="nav-cta nav-cta-outline">お問い合わせ</a></li>' +
       '<li><a href="shiryou.html" class="nav-cta">資料請求</a></li>' +
