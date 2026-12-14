@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude Codeで動画を切る・つなぐ。ffmpegを使う手順と注意点｜OULAコラム</title>
+<meta name="description" content="Claude Codeに頼んで、パソコンの中の動画を切る・つなぐ・縦長に書き出す方法を説明します。使う道具（ffmpeg）、頼み方の例、失敗しないための注意点つき。">
+<link rel="canonical" href="https://oula.tokyo/column/claude-code-douga-cut.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OULAコラム">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Claude Codeで動画を切る・つなぐ。ffmpegを使う手順と注意点">
+<meta property="og:description" content="Claude Codeに頼んで、パソコンの中の動画を切る・つなぐ・縦長に書き出す方法を説明します。使う道具（ffmpeg）、頼み方の例、失敗しないための注意点つき。">
+<meta property="og:image" content="https://oula.tokyo/column/images/l_hero.jpg">
+<meta property="og:url" content="https://oula.tokyo/column/claude-code-douga-cut.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<!-- 検索エンジン向けの記事情報（構造化データ） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "inLanguage": "ja",
+      "mainEntityOfPage": "https://oula.tokyo/column/claude-code-douga-cut.html",
+      "headline": "Claude Codeで動画を切る・つなぐ。ffmpegを使う手順と注意点",
+      "description": "Claude Codeに頼んで、パソコンの中の動画を切る・つなぐ・縦長に書き出す方法を説明します。使う道具（ffmpeg）、頼み方の例、失敗しないための注意点つき。",
+      "image": ["https://oula.tokyo/column/images/l_hero.jpg"],
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": {"@type": "Organization", "name": "OULA 編集部", "url": "https://oula.tokyo/"},
+      "publisher": {"@type": "Organization", "name": "OULA", "url": "https://oula.tokyo/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "OULAコラム", "item": "https://oula.tokyo/column/"},
+        {"@type": "ListItem", "position": 2, "name": "AIと動画", "item": "https://oula.tokyo/column/"},
+        {"@type": "ListItem", "position": 3, "name": "Claude Codeで動画を切る・つなぐ。ffmpegを使う手順と注意点"}
+      ]
+    }
+  ]
+}
+</script>
+<!-- よくある質問の構造化データ。中身はページに見えている「よくある質問」と同じ文にする -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Claude Codeは無料で使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Codeは、Claudeの有料プランで使う道具です。動画の処理に使うffmpegは無料です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "プログラミングが分からなくても使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "使えます。やりたいことを日本語で頼めば、Claude Codeが命令を組み立てて実行します。ただし、実行前に許可を求められる内容は、分からなければ「これは何をするの？」と聞いてから進めてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "テロップや効果音を入れる編集もできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "簡単な文字入れはできますが、見栄えの調整が多い編集は、編集ソフトで行うほうが早くきれいに仕上がります。Claude Codeは、切る・つなぐ・変換するなどの決まった作業に向いています。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  /* メディアごとに変えるのはこの3色だけ */
+  :root{
+    --bg:#ffffff;        /* 背景 */
+    --ink:#1a1a1a;       /* 文字 */
+    --accent:#666666;    /* 補足の文字・線（薄すぎるグレーにしない） */
+    /* 文字の大きさは、この5段だけを使う。記事ごとに足したり変えたりしない */
+    --fs-s:14px;   /* 補足：パンくず、日付、写真の説明、出典、記事の終わり、フッター */
+    --fs-m:16px;   /* 本文、表、上部のメニュー、関連記事の題名 */
+    --fs-l:18px;   /* 導入文、要点、h3、職人の言葉 */
+    --fs-xl:22px;  /* h2 */
+    --fs-xxl:clamp(26px,4vw,32px); /* h1（記事タイトル） */
+  }
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* スマホで一部の文字だけ勝手に大きくなるのを防ぐ */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,"Noto Sans JP",sans-serif;line-height:1.95;font-size:var(--fs-m);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;width:100%;height:auto}
+  .en{font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:.06em}
+
+  /* 上部：メディア名だけ。画像の邪魔をしない */
+  .top{position:absolute;top:0;left:0;right:0;z-index:2;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;color:#fff;mix-blend-mode:difference;font-size:var(--fs-m)}
+  .top a{text-decoration:none}
+
+  /* メイン画像：画面いっぱい。フェードや枠はかけない */
+  .hero img{width:100%;height:100svh;object-fit:cover}
+
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+  .crumb{font-size:var(--fs-s);color:var(--accent);margin:40px 0 16px}
+  .crumb a{text-decoration:none}
+  h1{font-size:var(--fs-xxl);line-height:1.5;font-weight:700;margin-bottom:20px}
+  .meta{font-size:var(--fs-s);color:var(--accent);display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:40px}
+  .lead{font-size:var(--fs-l);margin-bottom:40px}
+
+  /* 要点：この記事の答えを先に3行で。箱にせず、線1本だけ */
+  .points{border-top:1px solid #e6e6e6;padding-top:24px;margin-bottom:56px}
+  .points h2{font-size:var(--fs-s);color:var(--accent);font-weight:400;margin-bottom:8px}
+  .points ul{margin-left:1.4em;font-size:var(--fs-l);line-height:1.8}
+  .points li{margin-bottom:8px}
+
+  .body h2,.faq h2{font-size:var(--fs-xl);line-height:1.6;margin:72px 0 20px}
+  .body h3,.faq h3{font-size:var(--fs-l);line-height:1.7;margin:40px 0 12px}
+  .body p,.faq p{margin-bottom:24px}
+  .body ul,.body ol{margin:0 0 24px 1.4em}
+
+  /* 表（比べるときに使う）：本文と同じ大きさ。線は横だけ */
+  .body table{width:100%;border-collapse:collapse;font-size:var(--fs-m);margin:0 0 32px}
+  .body th,.body td{border-bottom:1px solid #e6e6e6;padding:10px 8px;text-align:left;vertical-align:top}
+  .body th{font-weight:700}
+
+  /* 本文の写真：本文の幅を飛び出して画面の端まで */
+  .body figure{margin:48px calc(50% - 50vw)}
+  .body figure img{max-height:92svh;object-fit:cover}
+  .body figcaption{max-width:680px;margin:10px auto 0;padding:0 24px;font-size:var(--fs-s);color:var(--accent)}
+
+  /* 職人・作り手の言葉 */
+  .body blockquote{margin:40px 0;font-size:var(--fs-l);line-height:1.8}
+  .body blockquote cite{display:block;margin-top:8px;font-size:var(--fs-s);font-style:normal;color:var(--accent)}
+
+  /* 記事の終わり：線1本で区切るだけ（箱にしない） */
+  .end{border-top:1px solid #e6e6e6;margin-top:80px;padding-top:32px;font-size:var(--fs-s);color:var(--accent)}
+  .end p{margin-bottom:12px}
+  .author{display:flex;gap:16px;align-items:center;margin:24px 0}
+  .author img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+  .author strong{color:var(--ink);font-size:var(--fs-m)}
+
+  /* 関連記事：写真が主役。文字は下に */
+  .related{margin:80px 0 0}
+  .related h2{font-size:var(--fs-s);color:var(--accent);font-weight:400;max-width:680px;margin:0 auto 16px;padding:0 24px}
+  .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .rel-grid a{text-decoration:none}
+  .rel-grid img{aspect-ratio:4/5;object-fit:cover}
+  .rel-grid span{display:block;font-size:var(--fs-m);line-height:1.6;padding:10px 12px 24px}
+  @media (max-width:640px){.rel-grid{grid-template-columns:1fr 1fr}}
+
+  footer{padding:48px 24px;font-size:var(--fs-s);color:var(--accent);text-align:center}
+
+  .todo{color:var(--accent);border-left:2px solid var(--accent);padding-left:12px}
+  .cta-end{margin:80px 0 0}
+  .cta-end img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .cta-end p{margin-top:16px;font-size:var(--fs-l)}
+  .cta-end a{font-weight:700}
+  .sources{font-size:var(--fs-s);color:var(--accent);margin-top:40px}
+
+
+  /* OULAへの相談：箱にせず、文字と線1本だけで本文になじませる */
+  .consult{margin:40px 0 56px;font-size:var(--fs-m);line-height:1.9}
+  .consult .lbl{display:block;font-size:var(--fs-s);color:var(--accent);margin-bottom:4px}
+  .consult a{font-weight:700;text-underline-offset:4px}
+  .consult-end{border-top:1px solid #e6e6e6;margin:80px 0 0;padding-top:32px}
+  .consult-end h2{font-size:var(--fs-xl);line-height:1.6;margin-bottom:16px}
+  .consult-end p{margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="https://oula.tokyo/column/" class="en">OULA COLUMN</a>
+  <a href="https://oula.tokyo/column/">AIと動画</a>
+</header>
+
+<div class="hero">
+  <img src="images/l_hero.jpg" alt="ノートパソコンの画面にプログラムが表示され、手前に眼鏡が置かれている写真" width="1600" height="1067" fetchpriority="high">
+</div>
+
+<main class="wrap">
+  <nav class="crumb"><a href="https://oula.tokyo/column/">OULAコラム</a> / <a href="https://oula.tokyo/column/">AIと動画</a></nav>
+  <h1>Claude Codeで動画を切る・つなぐ。ffmpegを使う手順と注意点</h1>
+  <div class="meta">
+    <span>公開 <time datetime="2026-12-14">2026年12月14日</time></span>
+    <span>更新 <time datetime="2026-12-14">2026年12月14日</time></span>
+          </div>
+  <p class="lead">Claude Codeを使うと、「この動画の1分から1分30秒だけ切り出して」と言葉で頼むだけで、パソコンの中の動画を切ったりつないだりできます。実際に動画を処理するのはffmpegという無料の道具で、Claude Codeはその命令を組み立てて実行する役です。</p>
+
+  <section class="points">
+    <h2>この記事の要点</h2>
+    <ul>
+      <li>Claude Codeは、パソコンの上で命令を実行できるClaudeの道具で、動画の処理にはffmpegを使う</li><li>切る、つなぐ、縦長にする、サイズを変えるなど、決まった作業をまとめて流すのに向いている</li><li>元の動画は必ず残し、書き出したものを人が見て確かめる</li>
+    </ul>
+  </section>
+
+  
+
+  <aside class="consult"><span class="lbl">OULAに相談する</span>動画の切り出しや書き出しの手間を減らしたいなら、OULAがくり返しの作業をAIで回す仕組みと、撮影・編集の型を作ります。<a href="https://oula.tokyo/contact.html?from=claude-code-douga-cut&amp;pos=top">相談してみる</a></aside>
+
+  <article class="body">
+    
+<h2>Claude Codeで動画編集ができるのはなぜ？</h2>
+<p>Claude Codeは、パソコン上で命令（コマンド）を実行できるClaudeの道具なので、動画を処理する道具を代わりに動かせるからです（<a href="https://code.claude.com/docs/en/overview">Claude Code 公式ドキュメント</a>）。</p>
+<p>ffmpegとは、動画や音声を切る・つなぐ・変換するための、無料で使える定番の道具のことです（<a href="https://ffmpeg.org/ffmpeg.html">FFmpeg 公式ドキュメント</a>）。画面で操作する編集ソフトではなく、命令を打って動かします。この「命令を打つ」部分を、Claude Codeが言葉から組み立ててくれます。</p>
+
+<h2>どんな作業を頼める？</h2>
+<p>向いているのは、見た目の判断が少なく、手順が決まっている作業です。</p>
+<table>
+<tr><th>頼めること</th><th>頼み方の例</th><th>向き・不向き</th></tr>
+<tr><td>切り出し</td><td>「会社説明.mp4の2分10秒から3分までを切り出して」</td><td>向いている</td></tr>
+<tr><td>つなぎ</td><td>「このフォルダの動画を名前の順につないで1本にして」</td><td>向いている（形式がそろっていれば）</td></tr>
+<tr><td>縦長への書き出し</td><td>「横長の動画を、中央を残して9:16にして」</td><td>向いている。人が映る位置は目で確認</td></tr>
+<tr><td>音の取り出し</td><td>「音声だけをmp3で書き出して」</td><td>向いている</td></tr>
+<tr><td>テンポのよい編集、演出</td><td>「いい感じに編集して」</td><td>向いていない。判断が必要な作業は編集ソフトで</td></tr>
+</table>
+
+<aside class="consult"><span class="lbl">OULAに相談する</span>「うちの場合はどうすればいい？」と思ったら、そのまま聞いてください。くり返しの作業をAIで回す仕組みと、撮影・編集の型を作ります。<a href="https://oula.tokyo/contact.html?from=claude-code-douga-cut&amp;pos=middle">OULAに相談する</a></aside>
+<h2>始めるまでの手順は？</h2>
+<p>Claudeの有料プランでClaude Codeを使える状態にし、パソコンにffmpegを入れれば始められます。</p>
+<ol>
+<li>Claude Codeを入れる（公式ドキュメントの手順に沿う）</li>
+<li>ffmpegを入れる。入れ方が分からなければ、Claude Codeに「ffmpegを入れたい」と聞く</li>
+<li>作業用のフォルダを作り、元の動画のコピーを入れる</li>
+<li>「このフォルダの〇〇.mp4を、〜して」と頼む</li>
+<li>書き出された動画を再生して確かめる</li>
+</ol>
+
+<h2>失敗しないために気をつけることは？</h2>
+<p>いちばん大事なのは、元の動画を上書きさせないことです。</p>
+<ul>
+<li>元の動画は別の場所に残し、作業はコピーで行う</li>
+<li>「元のファイルは消さない・上書きしない」と最初に伝える</li>
+<li>Claude Codeが実行する前に出す命令の内容と、許可を求める画面をよく読む</li>
+<li>書き出した動画は、最初と最後、つなぎ目を必ず目で見る</li>
+<li>会社の動画や顔が映った動画を、知らないサービスにアップロードしない</li>
+</ul>
+<p>同じ作業を毎週くり返すなら、うまくいった頼み方をメモしておくと、次から同じ結果を出しやすくなります。</p>
+
+<h2>編集ソフトとつないで使う方法もある？</h2>
+<p>あります。Blackmagic Designは、DaVinci Resolve 21.1でClaudeやClaude Code、ChatGPTのCodexなどのAIとつなげるようにしたと発表しています（<a href="https://www.blackmagicdesign.com/media/partial/release/20260908-03">Blackmagic Design 発表（2026年9月8日）</a>）。</p>
+<p>発表では、プロジェクトの分析、素材の整理、設定の調整、まとめての書き出しを頼めるとされ、例として長い動画からハイライトを作る使い方が挙げられています。画面で仕上げたい人は、こちらの方が向いています。</p>
+<p class="sources">出典：<a href="https://code.claude.com/docs/en/overview">Claude Code 公式ドキュメント</a>、<a href="https://ffmpeg.org/ffmpeg.html">FFmpeg 公式ドキュメント</a>、<a href="https://www.blackmagicdesign.com/media/partial/release/20260908-03">Blackmagic Design 発表（2026年9月8日）</a></p>
+  </article>
+
+  <section class="faq">
+    <h2>よくある質問</h2>
+    <h3>Claude Codeは無料で使えますか？</h3>
+<p>Claude Codeは、Claudeの有料プランで使う道具です。動画の処理に使うffmpegは無料です。</p>
+<h3>プログラミングが分からなくても使えますか？</h3>
+<p>使えます。やりたいことを日本語で頼めば、Claude Codeが命令を組み立てて実行します。ただし、実行前に許可を求められる内容は、分からなければ「これは何をするの？」と聞いてから進めてください。</p>
+<h3>テロップや効果音を入れる編集もできますか？</h3>
+<p>簡単な文字入れはできますが、見栄えの調整が多い編集は、編集ソフトで行うほうが早くきれいに仕上がります。Claude Codeは、切る・つなぐ・変換するなどの決まった作業に向いています。</p>
+
+  </section>
+
+
+<section class="consult consult-end">
+  <h2>動画の作業を減らしたい悩みは、OULAに相談できます</h2>
+  <p>動画の切り出しや書き出しの手間を減らしたいなら、OULAに相談してください。くり返しの作業をAIで回す仕組みと、撮影・編集の型を作ります。SNSの運用、ショート動画、本格的な映像まで、同じチームで受けられます。</p>
+  <p><a href="https://oula.tokyo/contact.html?from=claude-code-douga-cut&amp;pos=end">OULAに相談する（お問い合わせ）</a></p>
+</section>
+
+
+  <section class="end">
+    <div class="author">
+
+      <div><strong>OULA 編集部</strong><br>SNS運用・ショート動画・映像制作のOULAの編集部です。　<a href="https://oula.tokyo/">プロフィール</a></div>
+    </div>
+    <p>OULAコラムは、SNS運用と動画制作を行うOULAが運営しています。</p>
+    <p>この記事は、公開されている資料とOULAの経験をもとにAIで下書きし、編集部が事実を確認して公開しています。</p>
+  </section>
+</main>
+
+<section class="related">
+  <h2>関連する記事</h2>
+  <div class="rel-grid">
+    <a href="ai-douga-henshu-dekiru-koto.html"><img src="images/k_hero.jpg" alt="暗い部屋のモニターに、動画編集ソフトのタイムラインが映っている写真" width="1200" height="800" loading="lazy"><span>ClaudeやChatGPTで動画編集はできる？できること・できないこと</span></a><a href="ai-jimaku-mojiokoshi.html"><img src="images/m_hero.jpg" alt="ヘッドホンをつけた人がマイクの前で話を聞いている、収録の様子の写真" width="1200" height="800" loading="lazy"><span>動画の字幕と文字起こしをAIで作る。ClaudeとChatGPTでの選び方</span></a><a href="chatgpt-capcut-sokuhen.html"><img src="images/n_hero.jpg" alt="動画編集ソフトのタイムラインに、映像と音声のクリップが並んでいる写真" width="1200" height="800" loading="lazy"><span>ChatGPTとCapCutで動画の粗編集を作る。できることと注意点</span></a>
+  </div>
+</section>
+
+<footer>
+  OULAコラム 運営：<a href="https://oula.tokyo/">OULA</a>
+</footer>
+
+</body>
+</html>

@@ -20,8 +20,14 @@
     var footerHTML =
       '<footer>' +
       '<a href="' + (isIndex ? '#' : 'index.html') + '" class="back-link">← OULAトップへ</a>' +
+      '<a href="column/" class="back-link">コラム</a>' +
       '<p>© 2026 OULA</p>' +
       '</footer>';
+
+    /* フッターのリンクの見た目（ページ側に指定がないときのため） */
+    var fs = document.createElement('style');
+    fs.textContent = 'footer .back-link{font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;}';
+    document.head.insertBefore(fs, document.head.firstChild);
 
     document.body.insertAdjacentHTML('afterbegin', navHTML);
     var ft = document.getElementById('site-footer');

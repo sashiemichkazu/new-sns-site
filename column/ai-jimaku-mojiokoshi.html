@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>動画の字幕と文字起こしをAIで作る。ClaudeとChatGPTでの選び方｜OULAコラム</title>
+<meta name="description" content="動画の文字起こしと字幕づくりを、ClaudeやChatGPTとつながるアプリで行う方法をまとめました。Descript、OpusClip、CapCutの違い、料金の考え方、間違いを減らす確認の仕方。">
+<link rel="canonical" href="https://oula.tokyo/column/ai-jimaku-mojiokoshi.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OULAコラム">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="動画の字幕と文字起こしをAIで作る。ClaudeとChatGPTでの選び方">
+<meta property="og:description" content="動画の文字起こしと字幕づくりを、ClaudeやChatGPTとつながるアプリで行う方法をまとめました。Descript、OpusClip、CapCutの違い、料金の考え方、間違いを減らす確認の仕方。">
+<meta property="og:image" content="https://oula.tokyo/column/images/m_hero.jpg">
+<meta property="og:url" content="https://oula.tokyo/column/ai-jimaku-mojiokoshi.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<!-- 検索エンジン向けの記事情報（構造化データ） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "inLanguage": "ja",
+      "mainEntityOfPage": "https://oula.tokyo/column/ai-jimaku-mojiokoshi.html",
+      "headline": "動画の字幕と文字起こしをAIで作る。ClaudeとChatGPTでの選び方",
+      "description": "動画の文字起こしと字幕づくりを、ClaudeやChatGPTとつながるアプリで行う方法をまとめました。Descript、OpusClip、CapCutの違い、料金の考え方、間違いを減らす確認の仕方。",
+      "image": ["https://oula.tokyo/column/images/m_hero.jpg"],
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": {"@type": "Organization", "name": "OULA 編集部", "url": "https://oula.tokyo/"},
+      "publisher": {"@type": "Organization", "name": "OULA", "url": "https://oula.tokyo/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "OULAコラム", "item": "https://oula.tokyo/column/"},
+        {"@type": "ListItem", "position": 2, "name": "AIと動画", "item": "https://oula.tokyo/column/"},
+        {"@type": "ListItem", "position": 3, "name": "動画の字幕と文字起こしをAIで作る。ClaudeとChatGPTでの選び方"}
+      ]
+    }
+  ]
+}
+</script>
+<!-- よくある質問の構造化データ。中身はページに見えている「よくある質問」と同じ文にする -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "無料で動画の文字起こしはできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "無料の範囲で試せるアプリはありますが、ChatGPTの音声の文字起こしは有料プラン向けです。OpusClipのClaudeとのつなぎ込みも、実行には有料プランが必要です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "日本語の字幕もAIで作れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "作れます。ただし、社名や人名、専門の言葉は間違えやすいので、最初に言葉の一覧を渡し、公開前に人が読み直してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ClaudeとChatGPTのどちらが字幕づくりに向いていますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "どちらが上というより、つなぐアプリで決まります。Descriptを使うならClaude、CapCutを使うならChatGPT、と今使っている編集アプリに合わせて選ぶのが早道です。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  /* メディアごとに変えるのはこの3色だけ */
+  :root{
+    --bg:#ffffff;        /* 背景 */
+    --ink:#1a1a1a;       /* 文字 */
+    --accent:#666666;    /* 補足の文字・線（薄すぎるグレーにしない） */
+    /* 文字の大きさは、この5段だけを使う。記事ごとに足したり変えたりしない */
+    --fs-s:14px;   /* 補足：パンくず、日付、写真の説明、出典、記事の終わり、フッター */
+    --fs-m:16px;   /* 本文、表、上部のメニュー、関連記事の題名 */
+    --fs-l:18px;   /* 導入文、要点、h3、職人の言葉 */
+    --fs-xl:22px;  /* h2 */
+    --fs-xxl:clamp(26px,4vw,32px); /* h1（記事タイトル） */
+  }
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* スマホで一部の文字だけ勝手に大きくなるのを防ぐ */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,"Noto Sans JP",sans-serif;line-height:1.95;font-size:var(--fs-m);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;width:100%;height:auto}
+  .en{font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:.06em}
+
+  /* 上部：メディア名だけ。画像の邪魔をしない */
+  .top{position:absolute;top:0;left:0;right:0;z-index:2;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;color:#fff;mix-blend-mode:difference;font-size:var(--fs-m)}
+  .top a{text-decoration:none}
+
+  /* メイン画像：画面いっぱい。フェードや枠はかけない */
+  .hero img{width:100%;height:100svh;object-fit:cover}
+
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+  .crumb{font-size:var(--fs-s);color:var(--accent);margin:40px 0 16px}
+  .crumb a{text-decoration:none}
+  h1{font-size:var(--fs-xxl);line-height:1.5;font-weight:700;margin-bottom:20px}
+  .meta{font-size:var(--fs-s);color:var(--accent);display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:40px}
+  .lead{font-size:var(--fs-l);margin-bottom:40px}
+
+  /* 要点：この記事の答えを先に3行で。箱にせず、線1本だけ */
+  .points{border-top:1px solid #e6e6e6;padding-top:24px;margin-bottom:56px}
+  .points h2{font-size:var(--fs-s);color:var(--accent);font-weight:400;margin-bottom:8px}
+  .points ul{margin-left:1.4em;font-size:var(--fs-l);line-height:1.8}
+  .points li{margin-bottom:8px}
+
+  .body h2,.faq h2{font-size:var(--fs-xl);line-height:1.6;margin:72px 0 20px}
+  .body h3,.faq h3{font-size:var(--fs-l);line-height:1.7;margin:40px 0 12px}
+  .body p,.faq p{margin-bottom:24px}
+  .body ul,.body ol{margin:0 0 24px 1.4em}
+
+  /* 表（比べるときに使う）：本文と同じ大きさ。線は横だけ */
+  .body table{width:100%;border-collapse:collapse;font-size:var(--fs-m);margin:0 0 32px}
+  .body th,.body td{border-bottom:1px solid #e6e6e6;padding:10px 8px;text-align:left;vertical-align:top}
+  .body th{font-weight:700}
+
+  /* 本文の写真：本文の幅を飛び出して画面の端まで */
+  .body figure{margin:48px calc(50% - 50vw)}
+  .body figure img{max-height:92svh;object-fit:cover}
+  .body figcaption{max-width:680px;margin:10px auto 0;padding:0 24px;font-size:var(--fs-s);color:var(--accent)}
+
+  /* 職人・作り手の言葉 */
+  .body blockquote{margin:40px 0;font-size:var(--fs-l);line-height:1.8}
+  .body blockquote cite{display:block;margin-top:8px;font-size:var(--fs-s);font-style:normal;color:var(--accent)}
+
+  /* 記事の終わり：線1本で区切るだけ（箱にしない） */
+  .end{border-top:1px solid #e6e6e6;margin-top:80px;padding-top:32px;font-size:var(--fs-s);color:var(--accent)}
+  .end p{margin-bottom:12px}
+  .author{display:flex;gap:16px;align-items:center;margin:24px 0}
+  .author img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+  .author strong{color:var(--ink);font-size:var(--fs-m)}
+
+  /* 関連記事：写真が主役。文字は下に */
+  .related{margin:80px 0 0}
+  .related h2{font-size:var(--fs-s);color:var(--accent);font-weight:400;max-width:680px;margin:0 auto 16px;padding:0 24px}
+  .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .rel-grid a{text-decoration:none}
+  .rel-grid img{aspect-ratio:4/5;object-fit:cover}
+  .rel-grid span{display:block;font-size:var(--fs-m);line-height:1.6;padding:10px 12px 24px}
+  @media (max-width:640px){.rel-grid{grid-template-columns:1fr 1fr}}
+
+  footer{padding:48px 24px;font-size:var(--fs-s);color:var(--accent);text-align:center}
+
+  .todo{color:var(--accent);border-left:2px solid var(--accent);padding-left:12px}
+  .cta-end{margin:80px 0 0}
+  .cta-end img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .cta-end p{margin-top:16px;font-size:var(--fs-l)}
+  .cta-end a{font-weight:700}
+  .sources{font-size:var(--fs-s);color:var(--accent);margin-top:40px}
+
+
+
+  /* OULAへの相談：箱にせず、文字と線1本だけで本文になじませる */
+  .consult{margin:40px 0 56px;font-size:var(--fs-m);line-height:1.9}
+  .consult .lbl{display:block;font-size:var(--fs-s);color:var(--accent);margin-bottom:4px}
+  .consult a{font-weight:700;text-underline-offset:4px}
+  .consult-end{border-top:1px solid #e6e6e6;margin:80px 0 0;padding-top:32px}
+  .consult-end h2{font-size:var(--fs-xl);line-height:1.6;margin-bottom:16px}
+  .consult-end p{margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="https://oula.tokyo/column/" class="en">OULA COLUMN</a>
+  <a href="https://oula.tokyo/column/">AIと動画</a>
+</header>
+
+<div class="hero">
+  <img src="images/m_hero.jpg" alt="ヘッドホンをつけた人がマイクの前で話を聞いている、収録の様子の写真" width="1600" height="1067" fetchpriority="high">
+</div>
+
+<main class="wrap">
+  <nav class="crumb"><a href="https://oula.tokyo/column/">OULAコラム</a> / <a href="https://oula.tokyo/column/">AIと動画</a></nav>
+  <h1>動画の字幕と文字起こしをAIで作る。ClaudeとChatGPTでの選び方</h1>
+  <div class="meta">
+    <span>公開 <time datetime="2026-12-14">2026年12月14日</time></span>
+    <span>更新 <time datetime="2026-12-14">2026年12月14日</time></span>
+          </div>
+  <p class="lead">動画の文字起こしと字幕づくりは、AIに任せやすい作業の代表で、ClaudeならDescriptやOpusClip、ChatGPTならCapCutとつなぐと、チャットから頼めます。ただし、固有名詞や数字の間違いは残るので、最後に人が読み直すのが前提です。</p>
+
+  <section class="points">
+    <h2>この記事の要点</h2>
+    <ul>
+      <li>ClaudeはDescriptやOpusClip、ChatGPTはCapCutなどとつなぐと、字幕づくりをチャットから頼める</li><li>ChatGPTは音声ファイル（512MBまで）なら、有料プランでそのまま文字起こしできる</li><li>社名、人名、数字は間違えやすいので、公開前に人が確認する</li>
+    </ul>
+  </section>
+
+  
+
+  
+
+  <aside class="consult"><span class="lbl">OULAに相談する</span>字幕や文字起こしに時間がかかっているなら、OULAがAIで字幕を作る流れと、確認の仕方を一緒に決めます。<a href="https://oula.tokyo/contact.html?from=ai-jimaku-mojiokoshi&amp;pos=top">相談してみる</a></aside>
+
+  <article class="body">
+    
+<h2>字幕づくりのどこまでをAIに任せられる？</h2>
+<p>話している言葉を文字にする、字幕の位置に並べる、言いよどみを削る、までは任せられます。</p>
+<p>文字起こしとは、動画や音声で話している言葉を文字にすることです。これが正しくできれば、字幕、要約、ブログ記事、ショート動画の切り抜き候補まで、同じ文字から作れます。</p>
+
+<h2>ClaudeとChatGPTでは、どのアプリとつなぐ？</h2>
+<p>Claudeは字幕や切り抜きの専用アプリとつなぎ、ChatGPTは音声ならそのまま、動画ならCapCutなどとつなぐのが基本です。</p>
+<table>
+<tr><th>道具</th><th>できること（公式の案内より）</th><th>注意</th></tr>
+<tr><td>Claude × Descript</td><td>動画の取り込み、Descriptの編集機能での編集、プロジェクトの管理、公開を言葉で頼める</td><td>取り込みや編集でDescriptの利用時間とAIのクレジットを使う</td></tr>
+<tr><td>Claude × OpusClip</td><td>文字起こしの取り出し、切り抜きの編集、書き出し、SNS投稿の準備</td><td>実行にはOpusClipのPro Beta・Max・Businessのいずれかが必要。投稿は確認してから</td></tr>
+<tr><td>ChatGPT（音声ファイル）</td><td>文字起こし、要約、議事メモ</td><td>有料プランのみ。動画と判定されたMP4は受け付けない</td></tr>
+<tr><td>ChatGPT × CapCut</td><td>粗い編集を作り、CapCutで字幕を入れて仕上げる</td><td>字幕と生成の機能はパソコンだけ。無料の範囲を超えるとCapCutの有料プラン</td></tr>
+</table>
+<p>出典：<a href="https://help.descript.com/api-and-mcp/mcp-claude">Descriptヘルプ「Claudeとつなぐ」</a>、<a href="https://help.opus.pro/api-reference/claude-connector">OpusClipヘルプ「Claude connector」</a>、<a href="https://help.openai.com/articles/8555545">OpenAIヘルプ「Uploading files and audio to ChatGPT」</a>、<a href="https://www.capcut.com/mcp/chatgpt">CapCut公式「CapCut in ChatGPT」</a>。</p>
+
+<h2>間違いを減らすには、どう確かめればいい？</h2>
+<p>AIに任せる前に言葉の一覧を渡し、任せたあとは数字と名前だけでも人が読み直します。</p>
+<ol>
+<li>社名、商品名、人名、業界の言葉を一覧にして、最初にAIに渡す</li>
+<li>文字起こしが出たら、数字と名前の部分だけ先に確認する</li>
+<li>字幕は、1行の長さと出る時間を、スマホで再生して確かめる</li>
+<li>最後に、音を消して字幕だけで意味が通るかを見る</li>
+</ol>
+<p>OpenAIも、文字起こしには誤りが入ることがあり、話者の区別も確かではないため、大事な部分は元の録音で確かめるよう案内しています（<a href="https://help.openai.com/articles/8555545">OpenAIヘルプ「Uploading files and audio to ChatGPT」</a>）。</p>
+
+<aside class="consult"><span class="lbl">OULAに相談する</span>「うちの場合はどうすればいい？」と思ったら、そのまま聞いてください。AIで字幕を作る流れと、確認の仕方を一緒に決めます。<a href="https://oula.tokyo/contact.html?from=ai-jimaku-mojiokoshi&amp;pos=middle">OULAに相談する</a></aside>
+<h2>字幕をつけると、SNSではどんな効果がある？</h2>
+<p>音を出さずに見ている人にも内容が届くようになり、途中で離れられにくくなります。</p>
+<p>電車の中や職場では、音を消して動画を見る人が少なくありません。最初の2秒に字幕で「何の動画か」を出すと、指を止めてもらいやすくなります。詳しくは<a href="short-video-nobinai.html">ショート動画が伸びない理由と直し方</a>で説明しています。</p>
+<p class="sources">出典：<a href="https://help.descript.com/api-and-mcp/mcp-claude">Descriptヘルプ「Claudeとつなぐ」</a>、<a href="https://claude.com/marketplace/connectors/descript">Claude公式「Descript」コネクタのページ</a>、<a href="https://help.opus.pro/api-reference/claude-connector">OpusClipヘルプ「Claude connector」</a>、<a href="https://help.openai.com/articles/8555545">OpenAIヘルプ「Uploading files and audio to ChatGPT」</a>、<a href="https://www.capcut.com/mcp/chatgpt">CapCut公式「CapCut in ChatGPT」</a></p>
+  </article>
+
+  <section class="faq">
+    <h2>よくある質問</h2>
+    <h3>無料で動画の文字起こしはできますか？</h3>
+<p>無料の範囲で試せるアプリはありますが、ChatGPTの音声の文字起こしは有料プラン向けです。OpusClipのClaudeとのつなぎ込みも、実行には有料プランが必要です。</p>
+<h3>日本語の字幕もAIで作れますか？</h3>
+<p>作れます。ただし、社名や人名、専門の言葉は間違えやすいので、最初に言葉の一覧を渡し、公開前に人が読み直してください。</p>
+<h3>ClaudeとChatGPTのどちらが字幕づくりに向いていますか？</h3>
+<p>どちらが上というより、つなぐアプリで決まります。Descriptを使うならClaude、CapCutを使うならChatGPT、と今使っている編集アプリに合わせて選ぶのが早道です。</p>
+
+  </section>
+
+
+
+<section class="consult consult-end">
+  <h2>字幕と文字起こしの悩みは、OULAに相談できます</h2>
+  <p>字幕や文字起こしに時間がかかっているなら、OULAに相談してください。AIで字幕を作る流れと、確認の仕方を一緒に決めます。SNSの運用、ショート動画、本格的な映像まで、同じチームで受けられます。</p>
+  <p><a href="https://oula.tokyo/contact.html?from=ai-jimaku-mojiokoshi&amp;pos=end">OULAに相談する（お問い合わせ）</a></p>
+</section>
+
+
+  <section class="end">
+    <div class="author">
+
+      <div><strong>OULA 編集部</strong><br>SNS運用・ショート動画・映像制作のOULAの編集部です。　<a href="https://oula.tokyo/">プロフィール</a></div>
+    </div>
+    <p>OULAコラムは、SNS運用と動画制作を行うOULAが運営しています。</p>
+    <p>この記事は、公開されている資料とOULAの経験をもとにAIで下書きし、編集部が事実を確認して公開しています。</p>
+  </section>
+</main>
+
+<section class="related">
+  <h2>関連する記事</h2>
+  <div class="rel-grid">
+    <a href="ai-douga-henshu-dekiru-koto.html"><img src="images/k_hero.jpg" alt="暗い部屋のモニターに、動画編集ソフトのタイムラインが映っている写真" width="1200" height="800" loading="lazy"><span>ClaudeやChatGPTで動画編集はできる？できること・できないこと</span></a><a href="chatgpt-capcut-sokuhen.html"><img src="images/n_hero.jpg" alt="動画編集ソフトのタイムラインに、映像と音声のクリップが並んでいる写真" width="1200" height="800" loading="lazy"><span>ChatGPTとCapCutで動画の粗編集を作る。できることと注意点</span></a><a href="short-video-nobinai.html"><img src="images/a_hero.jpg" alt="三脚に立てたスマホで、ライブ配信の画面を映している写真" width="1200" height="800" loading="lazy"><span>ショート動画が伸びない会社へ。他のSNSの勝ち方が通じない理由と直し方</span></a>
+  </div>
+</section>
+
+<footer>
+  OULAコラム 運営：<a href="https://oula.tokyo/">OULA</a>
+</footer>
+
+</body>
+</html>

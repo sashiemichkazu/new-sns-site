@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ChatGPTとCapCutで動画の粗編集を作る。できることと注意点｜OULAコラム</title>
+<meta name="description" content="ChatGPTからCapCutを使って、動画の粗い編集を作る方法を公式情報で説明します。できること、パソコンとスマホの違い、日本で使うときの注意、Adobeを使う方法も。">
+<link rel="canonical" href="https://oula.tokyo/column/chatgpt-capcut-sokuhen.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OULAコラム">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ChatGPTとCapCutで動画の粗編集を作る。できることと注意点">
+<meta property="og:description" content="ChatGPTからCapCutを使って、動画の粗い編集を作る方法を公式情報で説明します。できること、パソコンとスマホの違い、日本で使うときの注意、Adobeを使う方法も。">
+<meta property="og:image" content="https://oula.tokyo/column/images/n_hero.jpg">
+<meta property="og:url" content="https://oula.tokyo/column/chatgpt-capcut-sokuhen.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<!-- 検索エンジン向けの記事情報（構造化データ） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "inLanguage": "ja",
+      "mainEntityOfPage": "https://oula.tokyo/column/chatgpt-capcut-sokuhen.html",
+      "headline": "ChatGPTとCapCutで動画の粗編集を作る。できることと注意点",
+      "description": "ChatGPTからCapCutを使って、動画の粗い編集を作る方法を公式情報で説明します。できること、パソコンとスマホの違い、日本で使うときの注意、Adobeを使う方法も。",
+      "image": ["https://oula.tokyo/column/images/n_hero.jpg"],
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": {"@type": "Organization", "name": "OULA 編集部", "url": "https://oula.tokyo/"},
+      "publisher": {"@type": "Organization", "name": "OULA", "url": "https://oula.tokyo/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "OULAコラム", "item": "https://oula.tokyo/column/"},
+        {"@type": "ListItem", "position": 2, "name": "AIと動画", "item": "https://oula.tokyo/column/"},
+        {"@type": "ListItem", "position": 3, "name": "ChatGPTとCapCutで動画の粗編集を作る。できることと注意点"}
+      ]
+    }
+  ]
+}
+</script>
+<!-- よくある質問の構造化データ。中身はページに見えている「よくある質問」と同じ文にする -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "日本でもChatGPTからCapCutを使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CapCutの案内では、プラグインストアに載っているのは米国のみで、米国以外ではパソコンでCodexのモードにして設定する方法が案内されています。手順が変わることがあるので、使う前にCapCutの公式ページを確かめてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "スマホだけで使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CapCutの案内では、字幕と生成の機能はパソコンだけです。粗い編集の下書きを作り、仕上げはパソコンで行う前提で考えるのが安全です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "お金はかかりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CapCutの案内では、粗い編集は無料で、字幕と生成は無料の回数を超えるとCapCutの有料プランが必要です。ChatGPTのプランとは別に考えてください。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  /* メディアごとに変えるのはこの3色だけ */
+  :root{
+    --bg:#ffffff;        /* 背景 */
+    --ink:#1a1a1a;       /* 文字 */
+    --accent:#666666;    /* 補足の文字・線（薄すぎるグレーにしない） */
+    /* 文字の大きさは、この5段だけを使う。記事ごとに足したり変えたりしない */
+    --fs-s:14px;   /* 補足：パンくず、日付、写真の説明、出典、記事の終わり、フッター */
+    --fs-m:16px;   /* 本文、表、上部のメニュー、関連記事の題名 */
+    --fs-l:18px;   /* 導入文、要点、h3、職人の言葉 */
+    --fs-xl:22px;  /* h2 */
+    --fs-xxl:clamp(26px,4vw,32px); /* h1（記事タイトル） */
+  }
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* スマホで一部の文字だけ勝手に大きくなるのを防ぐ */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,"Noto Sans JP",sans-serif;line-height:1.95;font-size:var(--fs-m);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;width:100%;height:auto}
+  .en{font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:.06em}
+
+  /* 上部：メディア名だけ。画像の邪魔をしない */
+  .top{position:absolute;top:0;left:0;right:0;z-index:2;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;color:#fff;mix-blend-mode:difference;font-size:var(--fs-m)}
+  .top a{text-decoration:none}
+
+  /* メイン画像：画面いっぱい。フェードや枠はかけない */
+  .hero img{width:100%;height:100svh;object-fit:cover}
+
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+  .crumb{font-size:var(--fs-s);color:var(--accent);margin:40px 0 16px}
+  .crumb a{text-decoration:none}
+  h1{font-size:var(--fs-xxl);line-height:1.5;font-weight:700;margin-bottom:20px}
+  .meta{font-size:var(--fs-s);color:var(--accent);display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:40px}
+  .lead{font-size:var(--fs-l);margin-bottom:40px}
+
+  /* 要点：この記事の答えを先に3行で。箱にせず、線1本だけ */
+  .points{border-top:1px solid #e6e6e6;padding-top:24px;margin-bottom:56px}
+  .points h2{font-size:var(--fs-s);color:var(--accent);font-weight:400;margin-bottom:8px}
+  .points ul{margin-left:1.4em;font-size:var(--fs-l);line-height:1.8}
+  .points li{margin-bottom:8px}
+
+  .body h2,.faq h2{font-size:var(--fs-xl);line-height:1.6;margin:72px 0 20px}
+  .body h3,.faq h3{font-size:var(--fs-l);line-height:1.7;margin:40px 0 12px}
+  .body p,.faq p{margin-bottom:24px}
+  .body ul,.body ol{margin:0 0 24px 1.4em}
+
+  /* 表（比べるときに使う）：本文と同じ大きさ。線は横だけ */
+  .body table{width:100%;border-collapse:collapse;font-size:var(--fs-m);margin:0 0 32px}
+  .body th,.body td{border-bottom:1px solid #e6e6e6;padding:10px 8px;text-align:left;vertical-align:top}
+  .body th{font-weight:700}
+
+  /* 本文の写真：本文の幅を飛び出して画面の端まで */
+  .body figure{margin:48px calc(50% - 50vw)}
+  .body figure img{max-height:92svh;object-fit:cover}
+  .body figcaption{max-width:680px;margin:10px auto 0;padding:0 24px;font-size:var(--fs-s);color:var(--accent)}
+
+  /* 職人・作り手の言葉 */
+  .body blockquote{margin:40px 0;font-size:var(--fs-l);line-height:1.8}
+  .body blockquote cite{display:block;margin-top:8px;font-size:var(--fs-s);font-style:normal;color:var(--accent)}
+
+  /* 記事の終わり：線1本で区切るだけ（箱にしない） */
+  .end{border-top:1px solid #e6e6e6;margin-top:80px;padding-top:32px;font-size:var(--fs-s);color:var(--accent)}
+  .end p{margin-bottom:12px}
+  .author{display:flex;gap:16px;align-items:center;margin:24px 0}
+  .author img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+  .author strong{color:var(--ink);font-size:var(--fs-m)}
+
+  /* 関連記事：写真が主役。文字は下に */
+  .related{margin:80px 0 0}
+  .related h2{font-size:var(--fs-s);color:var(--accent);font-weight:400;max-width:680px;margin:0 auto 16px;padding:0 24px}
+  .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .rel-grid a{text-decoration:none}
+  .rel-grid img{aspect-ratio:4/5;object-fit:cover}
+  .rel-grid span{display:block;font-size:var(--fs-m);line-height:1.6;padding:10px 12px 24px}
+  @media (max-width:640px){.rel-grid{grid-template-columns:1fr 1fr}}
+
+  footer{padding:48px 24px;font-size:var(--fs-s);color:var(--accent);text-align:center}
+
+  .todo{color:var(--accent);border-left:2px solid var(--accent);padding-left:12px}
+  .cta-end{margin:80px 0 0}
+  .cta-end img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .cta-end p{margin-top:16px;font-size:var(--fs-l)}
+  .cta-end a{font-weight:700}
+  .sources{font-size:var(--fs-s);color:var(--accent);margin-top:40px}
+
+
+  /* OULAへの相談：箱にせず、文字と線1本だけで本文になじませる */
+  .consult{margin:40px 0 56px;font-size:var(--fs-m);line-height:1.9}
+  .consult .lbl{display:block;font-size:var(--fs-s);color:var(--accent);margin-bottom:4px}
+  .consult a{font-weight:700;text-underline-offset:4px}
+  .consult-end{border-top:1px solid #e6e6e6;margin:80px 0 0;padding-top:32px}
+  .consult-end h2{font-size:var(--fs-xl);line-height:1.6;margin-bottom:16px}
+  .consult-end p{margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="https://oula.tokyo/column/" class="en">OULA COLUMN</a>
+  <a href="https://oula.tokyo/column/">AIと動画</a>
+</header>
+
+<div class="hero">
+  <img src="images/n_hero.jpg" alt="動画編集ソフトのタイムラインに、映像と音声のクリップが並んでいる写真" width="1600" height="1067" fetchpriority="high">
+</div>
+
+<main class="wrap">
+  <nav class="crumb"><a href="https://oula.tokyo/column/">OULAコラム</a> / <a href="https://oula.tokyo/column/">AIと動画</a></nav>
+  <h1>ChatGPTとCapCutで動画の粗編集を作る。できることと注意点</h1>
+  <div class="meta">
+    <span>公開 <time datetime="2026-12-14">2026年12月14日</time></span>
+    <span>更新 <time datetime="2026-12-14">2026年12月14日</time></span>
+          </div>
+  <p class="lead">ChatGPTとCapCutをつなぐと、ChatGPTで粗い編集（素材を並べた下書き）を作り、そのままCapCutで開いて仕上げられます。ただし、CapCutの案内ではプラグインストアに載っているのは米国だけで、日本からはパソコンで別の手順が必要です。</p>
+
+  <section class="points">
+    <h2>この記事の要点</h2>
+    <ul>
+      <li>ChatGPTで粗い編集を作り、CapCutで同じ下書きを開いてタイムラインで仕上げる流れ</li><li>字幕と生成の機能はパソコンだけ。粗い編集は無料で、字幕などは無料の範囲を超えるとCapCutの有料プラン</li><li>長い動画からSNS用のハイライトを作るなら、Adobe for ChatGPTという選択肢もある</li>
+    </ul>
+  </section>
+
+  
+
+  <aside class="consult"><span class="lbl">OULAに相談する</span>AIで編集を始めたいが、仕上がりに不安があるなら、OULAが粗い編集はAIで、仕上げはプロで、という分け方をお手伝いします。<a href="https://oula.tokyo/contact.html?from=chatgpt-capcut-sokuhen&amp;pos=top">相談してみる</a></aside>
+
+  <article class="body">
+    
+<h2>ChatGPTとCapCutをつなぐと、何ができる？</h2>
+<p>ChatGPTに指示して粗い編集を作り、その下書きをCapCutで開いて細かく直せます（<a href="https://www.capcut.com/mcp/chatgpt">CapCut公式「CapCut in ChatGPT」</a>）。</p>
+<p>粗編集とは、使う場面を選んで順番に並べた、仕上げ前の下書きのことです。編集でいちばん時間がかかるのはこの段階なので、ここを言葉で頼めると手間が大きく減ります。CapCutの案内では、テンプレートを探す機能も使えるとされています。</p>
+
+<h2>使うときに知っておくことは？</h2>
+<p>地域、パソコンかスマホか、料金の3つを先に確かめてください。</p>
+<table>
+<tr><th>項目</th><th>CapCutの案内</th></tr>
+<tr><td>使える地域</td><td>ChatGPTのプラグインストアに載っているのは米国のみ。米国以外は、パソコンでCodexのモードにして、案内の設定用の文を使う</td></tr>
+<tr><td>パソコンとスマホ</td><td>字幕と生成の機能はパソコンだけ</td></tr>
+<tr><td>料金</td><td>粗い編集は無料。字幕と生成は無料の回数を超えるとCapCutの有料プラン</td></tr>
+<tr><td>表示</td><td>AIで作った素材にはAIで作ったことを示すラベルがつく</td></tr>
+</table>
+
+<h2>どんな手順で進める？</h2>
+<p>素材をそろえてからChatGPTに頼み、最後はCapCutで目で見て仕上げます。</p>
+<ol>
+<li>使う動画をCapCutで扱える場所にまとめる</li>
+<li>ChatGPTに「30秒の縦長の動画にしたい。最初の2秒で商品が分かるように」など、仕上がりを言葉で伝える</li>
+<li>できた粗い編集をCapCutで開く</li>
+<li>つなぎ目、字幕、音の大きさをCapCutで直す</li>
+<li>スマホで再生して確かめてから書き出す</li>
+</ol>
+<p>ChatGPTに伝える内容は、「誰に・何を伝える動画か」「長さ」「縦か横か」「最初に見せるもの」の4つがあれば足ります。</p>
+
+<aside class="consult"><span class="lbl">OULAに相談する</span>「うちの場合はどうすればいい？」と思ったら、そのまま聞いてください。粗い編集はAIで、仕上げはプロで、という分け方をお手伝いします。<a href="https://oula.tokyo/contact.html?from=chatgpt-capcut-sokuhen&amp;pos=middle">OULAに相談する</a></aside>
+<h2>CapCut以外に、ChatGPTで動画を作る方法は？</h2>
+<p>Adobe for ChatGPTを使うと、長い動画からSNS向けのハイライトを作れます。</p>
+<p>Adobeは2026年8月に、ChatGPTの中でAdobe Express、Photoshop、Firefly、Premiereの道具を使える仕組みを世界で公開したと発表しました（<a href="https://blog.adobe.com/en/publish/2026/08/06/introducing-adobe-chatgpt-create-edit-get-work-done-all-in-chatgpt">Adobe公式ブログ（2026年8月6日）</a>）。長い動画をYouTubeショートやInstagramのリール向けに作り直す使い方が紹介されています。細かい編集はAdobeのアプリで行うよう案内されています。</p>
+<p>会社で使う場合は、アプリにつなぐアカウントを個人ではなく会社のものにし、誰が何を公開できるかを決めておくと安心です。</p>
+<p class="sources">出典：<a href="https://www.capcut.com/mcp/chatgpt">CapCut公式「CapCut in ChatGPT」</a>、<a href="https://blog.adobe.com/en/publish/2026/08/06/introducing-adobe-chatgpt-create-edit-get-work-done-all-in-chatgpt">Adobe公式ブログ（2026年8月6日）</a></p>
+  </article>
+
+  <section class="faq">
+    <h2>よくある質問</h2>
+    <h3>日本でもChatGPTからCapCutを使えますか？</h3>
+<p>CapCutの案内では、プラグインストアに載っているのは米国のみで、米国以外ではパソコンでCodexのモードにして設定する方法が案内されています。手順が変わることがあるので、使う前にCapCutの公式ページを確かめてください。</p>
+<h3>スマホだけで使えますか？</h3>
+<p>CapCutの案内では、字幕と生成の機能はパソコンだけです。粗い編集の下書きを作り、仕上げはパソコンで行う前提で考えるのが安全です。</p>
+<h3>お金はかかりますか？</h3>
+<p>CapCutの案内では、粗い編集は無料で、字幕と生成は無料の回数を超えるとCapCutの有料プランが必要です。ChatGPTのプランとは別に考えてください。</p>
+
+  </section>
+
+
+<section class="consult consult-end">
+  <h2>AIでの動画編集は、OULAに相談できます</h2>
+  <p>AIで編集を始めたいが、仕上がりに不安があるなら、OULAに相談してください。粗い編集はAIで、仕上げはプロで、という分け方をお手伝いします。SNSの運用、ショート動画、本格的な映像まで、同じチームで受けられます。</p>
+  <p><a href="https://oula.tokyo/contact.html?from=chatgpt-capcut-sokuhen&amp;pos=end">OULAに相談する（お問い合わせ）</a></p>
+</section>
+
+
+  <section class="end">
+    <div class="author">
+
+      <div><strong>OULA 編集部</strong><br>SNS運用・ショート動画・映像制作のOULAの編集部です。　<a href="https://oula.tokyo/">プロフィール</a></div>
+    </div>
+    <p>OULAコラムは、SNS運用と動画制作を行うOULAが運営しています。</p>
+    <p>この記事は、公開されている資料とOULAの経験をもとにAIで下書きし、編集部が事実を確認して公開しています。</p>
+  </section>
+</main>
+
+<section class="related">
+  <h2>関連する記事</h2>
+  <div class="rel-grid">
+    <a href="ai-douga-henshu-dekiru-koto.html"><img src="images/k_hero.jpg" alt="暗い部屋のモニターに、動画編集ソフトのタイムラインが映っている写真" width="1200" height="800" loading="lazy"><span>ClaudeやChatGPTで動画編集はできる？できること・できないこと</span></a><a href="ai-jimaku-mojiokoshi.html"><img src="images/m_hero.jpg" alt="ヘッドホンをつけた人がマイクの前で話を聞いている、収録の様子の写真" width="1200" height="800" loading="lazy"><span>動画の字幕と文字起こしをAIで作る。ClaudeとChatGPTでの選び方</span></a><a href="ai-douga-gaichu.html"><img src="images/o_hero.jpg" alt="カメラとレンズ、モニターが並ぶ、動画制作の机の写真" width="1200" height="800" loading="lazy"><span>動画編集はAIでどこまで自分でやる？外注と分けるときの目安</span></a>
+  </div>
+</section>
+
+<footer>
+  OULAコラム 運営：<a href="https://oula.tokyo/">OULA</a>
+</footer>
+
+</body>
+</html>
